@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: docheck
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: docheck-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DOCK_TIMEZONE
+        value: Asia/Manila
+      - key: DOCK_DB
+        value: /var/data/docheck.sqlite
+      - key: DOCK_SECRET_FILE
+        value: /var/data/.secret
+      - key: DOCK_SESSION_PATH
+        value: /var/data/sessions
+      - key: DOCK_BASE_URL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false

@@ -1,0 +1,6 @@
+.git
+.env
+*.sqlite
+*.sqlite3
+database/.secret
+database/sessions
