@@ -1,25 +1,41 @@
+# DOCheck! Render Blueprint: PostgreSQL-backed production deployment.
 services:
   - type: web
     name: docheck
     runtime: docker
     plan: starter
-    healthCheckPath: /
-    disk:
-      name: docheck-data
-      mountPath: /var/data
-      sizeGB: 1
+    healthCheckPath: /healthz
+    autoDeploy: true
     envVars:
+      - key: DB_DRIVER
+        value: pgsql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: docheck-db
+          property: connectionString
+      - key: DOCK_BASE_URL
+        value: https://docheck.onrender.com # Update to your actual Render URL/custom domain
+      - key: FORCE_HTTPS
+        value: "true"
       - key: DOCK_TIMEZONE
         value: Asia/Manila
-      - key: DOCK_DB
-        value: /var/data/docheck.sqlite
-      - key: DOCK_SECRET_FILE
-        value: /var/data/.secret
-      - key: DOCK_SESSION_PATH
-        value: /var/data/sessions
-      - key: DOCK_BASE_URL
-        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATA_KEY
+        generateValue: true
       - key: BOOTSTRAP_ADMIN_EMAIL
         sync: false
       - key: BOOTSTRAP_ADMIN_PASSWORD
         sync: false
+      - key: SEED_DEMO_DOCTORS
+        value: "false" # Enable only for a demo environment
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+
+databases:
+  - name: docheck-db
+    databaseName: docheck
+    user: docheck
+    plan: basic-256mb

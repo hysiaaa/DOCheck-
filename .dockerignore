@@ -1,6 +1,6 @@
 .git
-.env
-*.sqlite
-*.sqlite3
-database/.secret
-database/sessions
+*.md
+private/.env
+private/database/*.sqlite*
+private/database/sessions
+private/database/.secret
